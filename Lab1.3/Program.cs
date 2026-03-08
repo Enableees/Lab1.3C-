@@ -1,23 +1,32 @@
-﻿namespace Lab1._3
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lab1._3
 {
     public class Logic
     {
-        public static int CountLetters(string sentence)
+        public static string GetLetterPercentage(string sentence)
         {
-            int count = 0;
+            if (string.IsNullOrEmpty(sentence))
+            {
+                return "Предложение пустое";
+            }
+
+            int letterCount = 0;
             foreach (char c in sentence)
             {
                 if (char.IsLetter(c))
                 {
-                    count++;
+                    letterCount++;
                 }
             }
-            return count;
-        }
 
-        public static double GetLetterPercentage(string sentence, int Count)
-        {
-            return sentence.Length > 0 ? (double)Count / sentence.Length * 100 : 0;
+            double percentage = (double)letterCount / sentence.Length * 100;
+
+            return $"Всего символов: {sentence.Length}\nБукв: {letterCount}\nДоля букв: {percentage.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)}%";
         }
     }
 
@@ -28,19 +37,8 @@
             Console.WriteLine("Введите предложение:");
             string sentence = Console.ReadLine();
 
-            int Count = Logic.CountLetters(sentence);
-            double percentage = Logic.GetLetterPercentage(sentence, Count);
-
-            if (sentence.Length > 0)
-            {
-                Console.WriteLine($"\nВсего символов: {sentence.Length}");
-                Console.WriteLine($"Букв: {Count}");
-                Console.WriteLine($"Доля букв: {percentage:F2}%");
-            }
-            else
-            {
-                Console.WriteLine("Предложение пустое");
-            }
+            string result = Logic.GetLetterPercentage(sentence);
+            Console.WriteLine(result);
         }
     }
 }

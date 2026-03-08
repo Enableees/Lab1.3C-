@@ -4,96 +4,94 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Lab1._3.Tests
 {
     [TestClass()]
-    public class Tests
+    public class LogicTests
     {
         [TestMethod()]
-        public void Test1()
+        public void GetLetterPercentage_MixedRussianText()
         {
             string sentence = "Привет, мир!";
-
-            int result = Logic.CountLetters(sentence);
-
-            Assert.AreEqual(9, result);
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 12\nБукв: 9\nДоля букв: 75.00%", result);
         }
 
         [TestMethod()]
-        public void Test2()
+        public void GetLetterPercentage_MixedEnglishWithDigits()
         {
             string sentence = "Hello123World";
-
-            int result = Logic.CountLetters(sentence);
-
-            Assert.AreEqual(10, result);
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 13\nБукв: 10\nДоля букв: 76.92%", result);
         }
 
         [TestMethod()]
-        public void Test3()
+        public void GetLetterPercentage_OnlySpecialCharacters()
         {
             string sentence = "!@#$%^&*()";
-
-            int result = Logic.CountLetters(sentence);
-
-            Assert.AreEqual(0, result);
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 10\nБукв: 0\nДоля букв: 0.00%", result);
         }
 
         [TestMethod()]
-        public void Test4()
+        public void GetLetterPercentage_EmptyString()
         {
             string sentence = "";
-
-            int result = Logic.CountLetters(sentence);
-
-            Assert.AreEqual(0, result);
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Предложение пустое", result);
         }
 
         [TestMethod()]
-        public void Test5()
-        {
-            string sentence = "Привет, мир!";
-
-            double result = Logic.GetLetterPercentage(sentence, 9);
-
-            Assert.AreEqual(75, result);
-        }
-
-        [TestMethod()]
-        public void Test6()
+        public void GetLetterPercentage_OnlyLetters()
         {
             string sentence = "Приветмир";
-
-            double result = Logic.GetLetterPercentage(sentence, 9);
-
-            Assert.AreEqual(100, result);
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 9\nБукв: 9\nДоля букв: 100.00%", result);
         }
 
         [TestMethod()]
-        public void Test7()
+        public void GetLetterPercentage_OnlyDigits()
         {
             string sentence = "1234567890";
-
-            double result = Logic.GetLetterPercentage(sentence, 0);
-
-            Assert.AreEqual(0, result);
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 10\nБукв: 0\nДоля букв: 0.00%", result);
         }
 
         [TestMethod()]
-        public void Test8()
+        public void GetLetterPercentage_LettersAndSymbols()
         {
-            string sentence = "";
-
-            double result = Logic.GetLetterPercentage(sentence, 0);
-
-            Assert.AreEqual(0, result);
+            string sentence = "Asda12.!";
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 8\nБукв: 4\nДоля букв: 50.00%", result);
         }
 
         [TestMethod()]
-        public void Test9()
+        public void GetLetterPercentage_StringWithSpaces()
         {
-            string sentence = "Asdas 2 .!";
+            string sentence = "a b c d";
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 7\nБукв: 4\nДоля букв: 57.14%", result);
+        }
 
-            double result = Logic.GetLetterPercentage(sentence, 5);
+        [TestMethod()]
+        public void GetLetterPercentage_SingleLetter()
+        {
+            string sentence = "a";
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 1\nБукв: 1\nДоля букв: 100.00%", result);
+        }
 
-            Assert.AreEqual(50, result);
+        [TestMethod()]
+        public void GetLetterPercentage_SingleSymbol()
+        {
+            string sentence = "?";
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 1\nБукв: 0\nДоля букв: 0.00%", result);
+        }
+
+        [TestMethod()]
+        public void GetLetterPercentage_StringWithNewLine()
+        {
+            string sentence = "Привет\nмир";
+            string result = Logic.GetLetterPercentage(sentence);
+            Assert.AreEqual("Всего символов: 10\nБукв: 9\nДоля букв: 90.00%", result);
         }
     }
 }
